@@ -36,8 +36,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <p className="mt-10 text-sm text-slate-500">
-          © {new Date().getFullYear()} Project Orbit. Designed and developed by Harshita Srivastava.
+        <p className="mt-6 text-sm text-slate-500">
+          © 2026 Project Orbit. Designed and developed by Harshita Srivastava.
         </p>
       </Container>
     </footer>
