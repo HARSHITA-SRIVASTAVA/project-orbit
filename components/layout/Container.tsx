@@ -4,11 +4,9 @@ type ContainerProps = {
   children: ReactNode;
 };
 
-export default function Container({
-  children,
-}: ContainerProps) {
+export default function Container({ children }: ContainerProps) {
   return (
-    <div className="mx-auto w-full max-w-7xl px-6">
+    <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-5 lg:px-6 xl:px-8">
       {children}
     </div>
   );

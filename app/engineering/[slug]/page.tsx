@@ -5,6 +5,16 @@ import Button from "@/components/ui/Button";
 import { notFound } from "next/navigation";
 import Footer from "@/components/layout/Footer";
 
+import ProjectOverview from "@/components/engineering/ProjectOverview";
+import ProjectFeatures from "@/components/engineering/ProjectFeatures";
+import ProjectArchitecture from "@/components/engineering/ProjectArchitecture";
+import ProjectDeployment from "@/components/engineering/ProjectDeployment";
+import ProjectChallenges from "@/components/engineering/ProjectChallenges";
+import ProjectLearnings from "@/components/engineering/ProjectLearnings";
+import ProjectRoadmap from "@/components/engineering/ProjectRoadmap";
+import ProjectGallery from "@/components/engineering/ProjectGallery";
+import ProjectVideo from "@/components/engineering/ProjectVideo";
+
 type ProjectPageProps = {
   params: Promise<{
     slug: string;
@@ -147,6 +157,23 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </div>
         </Container>   
       </main>
+      <ProjectOverview project={project} />
+
+      <ProjectFeatures project={project} />
+
+      <ProjectArchitecture project={project} />
+
+      <ProjectDeployment project={project} />
+
+      <ProjectChallenges project={project} />
+
+      <ProjectLearnings project={project} />
+
+      <ProjectRoadmap project={project} />
+
+      <ProjectGallery project={project} />
+
+      <ProjectVideo project={project} />
       <Footer />
     </>
   );

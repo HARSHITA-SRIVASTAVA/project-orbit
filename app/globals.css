@@ -1,15 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #f8fbff;
   --foreground: #0f172a;
-
   --orbit-blue: #2563eb;
   --orbit-purple: #6d5dfc;
   --orbit-navy: #0f172a;
   --orbit-muted: #64748b;
-  --orbit-border: #e2e8f0;
+  --orbit-border: rgba(148, 163, 184, 0.28);
   --orbit-soft: #f8fafc;
+}
+
+.dark {
+  --background: #020817;
+  --foreground: #e2e8f0;
+  --orbit-blue: #7dd3fc;
+  --orbit-purple: #a78bfa;
+  --orbit-navy: #e2e8f0;
+  --orbit-muted: #94a3b8;
+  --orbit-border: rgba(51, 65, 85, 0.8);
+  --orbit-soft: #0f172a;
 }
 
 @theme inline {
@@ -19,7 +29,20 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.2);
+  color: inherit;
+}
+
+a {
+  text-decoration: none;
 }
