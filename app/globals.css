@@ -1,32 +1,86 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------------------
+   PROJECT ORBIT — Design System
+   A restrained, technical palette: deep navy, off-white, electric blue,
+   violet, and subtle cyan. Green is reserved for status/success.
+--------------------------------------------------------------------------- */
+
 :root {
-  --background: #f8fbff;
-  --foreground: #0f172a;
-  --orbit-blue: #2563eb;
-  --orbit-purple: #6d5dfc;
-  --orbit-navy: #0f172a;
-  --orbit-muted: #64748b;
-  --orbit-border: rgba(148, 163, 184, 0.28);
-  --orbit-soft: #f8fafc;
+  /* Surfaces & text */
+  --background: #eef1f8;
+  --background-2: #e6eaf4;
+  --surface: #ffffff;
+  --surface-2: #f4f6fc;
+  --foreground: #0b1220;
+  --muted: #55607a;
+  --faint: #8a94ab;
+  --border: rgba(15, 23, 42, 0.10);
+  --border-strong: rgba(15, 23, 42, 0.16);
+
+  /* Accents */
+  --accent: #2563eb;
+  --accent-2: #7c3aed;
+  --accent-3: #0e7490;
+  --success: #16a34a;
+
+  /* Fixed brand gradient (identical in both themes for CTA strength) */
+  --grad-from: #2563eb;
+  --grad-to: #7c3aed;
+
+  /* Glow tints used sparingly for emphasis */
+  --glow-blue: rgba(37, 99, 235, 0.18);
+  --glow-violet: rgba(124, 58, 237, 0.16);
+
+  --ring: rgba(37, 99, 235, 0.55);
+
+  --radius: 1.25rem;
 }
 
 .dark {
-  --background: #020817;
-  --foreground: #e2e8f0;
-  --orbit-blue: #7dd3fc;
-  --orbit-purple: #a78bfa;
-  --orbit-navy: #e2e8f0;
-  --orbit-muted: #94a3b8;
-  --orbit-border: rgba(51, 65, 85, 0.8);
-  --orbit-soft: #0f172a;
+  --background: #05070e;
+  --background-2: #070b16;
+  --surface: #0c111f;
+  --surface-2: #121a2c;
+  --foreground: #e8edf7;
+  --muted: #93a0ba;
+  --faint: #647089;
+  --border: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.24);
+
+  --accent: #6aa5ff;
+  --accent-2: #b291ff;
+  --accent-3: #4fd1e0;
+  --success: #34d399;
+
+  --grad-from: #3b82f6;
+  --grad-to: #8b5cf6;
+
+  --glow-blue: rgba(59, 130, 246, 0.22);
+  --glow-violet: rgba(139, 92, 246, 0.2);
+
+  --ring: rgba(106, 165, 255, 0.6);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-2: var(--background-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
+  --color-success: var(--success);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --radius-orbit: var(--radius);
 }
 
 html {
@@ -34,15 +88,115 @@ html {
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: rgba(59, 130, 246, 0.2);
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
   color: inherit;
 }
 
 a {
   text-decoration: none;
+}
+
+/* Consistent, accessible focus ring for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------------------------------------------------------------------------
+   Reusable utilities
+--------------------------------------------------------------------------- */
+
+/* Monospace technical label used for section eyebrows / coordinates */
+.label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* Brand gradient text */
+.text-gradient {
+  background-image: linear-gradient(100deg, var(--grad-from), var(--grad-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Faint technical grid used behind heroes / headers */
+.orbit-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+/* Hairline top divider used between stacked sections */
+.section-rule {
+  border-top: 1px solid var(--border);
+}
+
+/* ---------------------------------------------------------------------------
+   Motion — subtle, fast, and disabled for reduced-motion users
+--------------------------------------------------------------------------- */
+
+@keyframes orbit-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.82);
+  }
+}
+
+.animate-fade-up {
+  animation: orbit-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-spin-slow {
+  animation: orbit-spin 26s linear infinite;
+}
+
+.animate-status-pulse {
+  animation: orbit-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }

@@ -1,39 +1,68 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { FileText } from "lucide-react";
 import OrbitLogo from "./OrbitLogo";
 import Container from "./Container";
 import MobileMenu from "./MobileMenu";
 import ThemeToggle from "@/components/ui/ThemeToggle";
-import Link from "next/link";
+import { navItems } from "./navItems";
 
-const navItems = [
-  { label: "Home", href: "/" },
-  { label: "Engineering", href: "/engineering" },
-  { label: "Experience", href: "/experience" },
-  { label: "Milestones", href: "/milestones" },
-  { label: "Contact", href: "/contact" },
-];
+function isActive(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export default function Navbar() {
+  const pathname = usePathname();
+
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur-xl dark:border-slate-700/70 dark:bg-slate-950/70">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/70 backdrop-blur-xl">
       <Container>
         <div className="flex h-16 items-center justify-between gap-4">
-          <Link href="/" className="shrink-0">
+          <Link href="/" aria-label="Project Orbit — home" className="shrink-0">
             <OrbitLogo />
           </Link>
 
-          <nav className="hidden items-center gap-7 md:flex">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-sm font-medium text-slate-600 transition hover:text-slate-900 dark:text-slate-300 dark:hover:text-slate-50"
-              >
-                {item.label}
-              </Link>
-            ))}
+          <nav aria-label="Primary" className="hidden items-center md:flex">
+            <ul className="flex items-center gap-1">
+              {navItems.map((item) => {
+                const active = isActive(pathname, item.href);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      className={`relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                        active
+                          ? "text-foreground"
+                          : "text-muted hover:text-foreground"
+                      }`}
+                    >
+                      {item.label}
+                      <span
+                        className={`absolute inset-x-3.5 -bottom-px h-px origin-left rounded-full [background-image:linear-gradient(90deg,var(--grad-from),var(--grad-to))] transition-transform duration-300 ${
+                          active ? "scale-x-100" : "scale-x-0"
+                        }`}
+                      />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden items-center gap-2 rounded-full border border-border-strong bg-surface/70 px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent md:inline-flex"
+            >
+              <FileText className="h-4 w-4" aria-hidden="true" />
+              Resume
+            </a>
             <ThemeToggle />
             <MobileMenu />
           </div>

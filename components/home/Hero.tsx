@@ -1,63 +1,74 @@
-import Button from "@/components/ui/Button";
+import Link from "next/link";
+import { ArrowRight, FileText } from "lucide-react";
 import Container from "@/components/layout/Container";
-import OrbitStatus from "./OrbitStatus";
+import { buttonClasses } from "@/components/ui/Button";
 import AvailabilityBadge from "./AvailabilityBadge";
 import ProfileCard from "./ProfileCard";
-import Link from "next/link";
+import OrbitStatus from "./OrbitStatus";
 import TechStack from "./TechStack";
 
 export default function Hero() {
   return (
-    <section className="pb-12 pt-6">
-      <Container>
-        <AvailabilityBadge />
-        <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center xl:gap-8">
-          <div className="max-w-[640px]">
-            <p className="text-sm uppercase tracking-[0.3em] text-slate-500 dark:text-slate-400">
-              Project Orbit
-            </p>
+    <section className="relative overflow-hidden">
+      {/* technical grid backdrop */}
+      <div aria-hidden="true" className="orbit-grid absolute inset-0 -z-10" />
 
-            <h1 className="mt-6 max-w-[620px] text-5xl font-black tracking-tight text-slate-950 dark:text-slate-50 sm:text-6xl lg:text-7xl">
-              Harshita Srivastava
+      <Container className="relative pb-16 pt-12 lg:pb-24 lg:pt-16">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 xl:gap-16">
+          {/* Left: copy */}
+          <div className="animate-fade-up max-w-2xl">
+            <AvailabilityBadge />
+
+            <h1 className="mt-6 text-balance text-4xl font-black leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+              Harshita
+              <br />
+              <span className="text-gradient">Srivastava</span>
             </h1>
 
-            <p className="mt-4 text-2xl font-bold text-blue-600 dark:text-cyan-300">
-              Backend Engineer · Full Stack Developer
+            <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-lg font-semibold text-foreground sm:text-xl">
+              <span>Backend Engineer</span>
+              <span className="text-faint">/</span>
+              <span>Full Stack Developer</span>
             </p>
 
-            <p className="mt-3 text-base font-medium text-slate-800 dark:text-slate-200">
-              9.5 CGPA • RV Institute of Technology and Management
+            <p className="mt-3 inline-flex items-center gap-2 font-mono text-sm text-muted">
+              <span className="text-accent">9.5 CGPA</span>
+              <span className="text-faint">·</span>
+              RV Institute of Technology and Management
             </p>
 
-            <p className="mt-8 max-w-[620px] text-xl leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg">
               Turning ideas into reliable software through backend engineering,
-              full-stack development, and continuous learning.
+              full-stack development, and continuous learning — currently
+              building with Java, Spring Boot, MERN, and modern web
+              technologies.
             </p>
 
-            <p className="mt-4 max-w-[620px] text-slate-600 dark:text-slate-300">
-              Currently building projects with Java, Spring Boot, MERN, and modern web technologies while continuously improving problem-solving and system design skills.
-            </p>
+            <div className="mt-8">
+              <TechStack />
+            </div>
 
-            <TechStack />
-
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link href="/engineering">
-                <Button>View Engineering</Button>
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Link href="/engineering" className={buttonClasses("primary", "lg")}>
+                View Engineering
+                <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5" />
               </Link>
-
-              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-                <Button variant="secondary">View Resume ↗</Button>
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonClasses("secondary", "lg")}
+              >
+                <FileText className="h-4 w-4" />
+                View Resume
               </a>
             </div>
           </div>
 
-          <div className="space-y-4 lg:justify-self-end">
-            <div className="w-full max-w-[560px]">
-              <ProfileCard />
-            </div>
-            <div className="w-full max-w-[560px]">
-              <OrbitStatus />
-            </div>
+          {/* Right: profile + telemetry */}
+          <div className="animate-fade-up mx-auto w-full max-w-md space-y-4 lg:mx-0 lg:justify-self-end [animation-delay:120ms]">
+            <ProfileCard />
+            <OrbitStatus />
           </div>
         </div>
       </Container>

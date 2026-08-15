@@ -2,11 +2,14 @@ import { ReactNode } from "react";
 
 type ContainerProps = {
   children: ReactNode;
+  className?: string;
 };
 
-export default function Container({ children }: ContainerProps) {
+export default function Container({ children, className = "" }: ContainerProps) {
   return (
-    <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-5 lg:px-6 xl:px-8">
+    <div
+      className={`mx-auto w-full max-w-[1200px] px-5 sm:px-6 lg:px-8 ${className}`}
+    >
       {children}
     </div>
   );

@@ -1,51 +1,91 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
+import { Menu, X, ArrowUpRight } from "lucide-react";
+import { navItems } from "./navItems";
 
-const navItems = [
-  { label: "Home", href: "/" },
-  { label: "Engineering", href: "/engineering" },
-  { label: "Experience", href: "/experience" },
-  { label: "Milestones", href: "/milestones" },
-  { label: "Contact", href: "/contact" },
-];
+function isActive(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+
+  // Close on route change
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
+  // Lock scroll while the sheet is open
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
 
   return (
     <div className="md:hidden">
       <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm font-bold text-slate-900 shadow-sm dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-100"
-        aria-label="Toggle navigation menu"
+        type="button"
+        onClick={() => setIsOpen((v) => !v)}
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-strong bg-surface/70 text-foreground"
+        aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={isOpen}
       >
-        {isOpen ? "✕" : "☰"}
+        {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
 
       {isOpen && (
-        <div className="absolute left-6 right-6 top-20 z-50 rounded-[1.5rem] border border-slate-200 bg-white/90 p-4 shadow-xl shadow-blue-600/10 backdrop-blur dark:border-slate-700 dark:bg-slate-900/90">
-          <nav className="flex flex-col gap-1">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setIsOpen(false)}
-                className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-blue-50 hover:text-blue-600 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-cyan-300"
-              >
-                {item.label}
-              </a>
-            ))}
-
-            <a
-              href="/resume.pdf"
-              onClick={() => setIsOpen(false)}
-              className="mt-1 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2.5 text-sm font-bold text-white"
-            >
-              Resume ↗
-            </a>
+        <>
+          <button
+            type="button"
+            aria-hidden="true"
+            tabIndex={-1}
+            onClick={() => setIsOpen(false)}
+            className="fixed inset-0 top-16 z-40 bg-background/60 backdrop-blur-sm"
+          />
+          <nav
+            aria-label="Mobile"
+            className="animate-fade-up fixed inset-x-4 top-[4.75rem] z-50 rounded-3xl border border-border bg-surface/95 p-3 shadow-2xl backdrop-blur-xl"
+          >
+            <ul className="flex flex-col gap-1">
+              {navItems.map((item) => {
+                const active = isActive(pathname, item.href);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      className={`flex items-center justify-between rounded-2xl px-4 py-3 text-base font-semibold transition-colors ${
+                        active
+                          ? "bg-surface-2 text-accent"
+                          : "text-foreground hover:bg-surface-2"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+              <li className="mt-1">
+                <a
+                  href="/resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between rounded-2xl px-4 py-3 text-base font-bold text-white [background-image:linear-gradient(100deg,var(--grad-from),var(--grad-to))]"
+                >
+                  View Resume
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </li>
+            </ul>
           </nav>
-        </div>
+        </>
       )}
     </div>
   );
